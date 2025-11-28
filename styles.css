@@ -1,0 +1,1113 @@
+/* ============================================
+   FONTS & TYPOGRAPHY
+   ============================================ */
+
+@font-face {
+    font-family: 'roboto-bold';
+    font-style: normal;
+    font-weight: 700;
+    src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/roboto/v18/9_7S_tWeGDh5Pq3u05RVkltXRa8TVwTICgirnJhmVJw.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: url('//static.parastorage.com/tag-bundler/api/v1/fonts-cache/googlefont/woff2/s/roboto/v32/KFOmCnqEu92Fr1Mu4mxKKTU1Kg.woff2') format('woff2');
+}
+
+/* ============================================
+   ROOT & GLOBAL STYLES
+   ============================================ */
+
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #333333;
+    --text-primary: #FFFFFF;
+    --text-secondary: #808080;
+    --text-light: #E0E0E0;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'roboto', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'roboto-bold', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+p {
+    font-family: 'roboto', sans-serif;
+    font-weight: 400;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.min-h-screen {
+    min-height: 100vh;
+}
+
+.bg-background {
+    background-color: var(--bg-primary);
+}
+
+.text-foreground {
+    color: var(--text-primary);
+}
+
+.container {
+    max-width: 120rem;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.divider {
+    width: 6rem;
+    height: 1px;
+    background-color: var(--text-light);
+    margin-top: 1rem;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-2.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(2.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.fade-in-on-scroll {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.375rem;
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-primary:hover {
+    opacity: 0.8;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+}
+
+/* ============================================
+   HEADER / NAVIGATION
+   ============================================ */
+
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(0.5rem);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-container {
+    max-width: 120rem;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.header-nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-primary);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero-section {
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+.hero-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: clamp(3rem, 8vw, 9rem);
+    color: var(--text-primary);
+    letter-spacing: -0.05em;
+    margin-bottom: 2rem;
+    line-height: 1;
+}
+
+.hero-subtitle {
+    font-family: 'roboto', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    max-width: 32rem;
+    margin: 0 auto 4rem;
+    line-height: 1.75;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.background-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: 
+        linear-gradient(#FFFFFF 1px, transparent 1px),
+        linear-gradient(90deg, #FFFFFF 1px, transparent 1px);
+    background-size: 100px 100px;
+    z-index: 0;
+}
+
+/* ============================================
+   FEATURED WORK SECTION
+   ============================================ */
+
+.featured-work {
+    padding: 10rem 2rem;
+    background-color: var(--bg-primary);
+}
+
+.section-header {
+    margin-bottom: 6rem;
+}
+
+.section-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    letter-spacing: -0.05em;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+    margin-bottom: 8rem;
+}
+
+.work-item {
+    position: relative;
+}
+
+.work-item-large {
+    grid-column: span 12;
+}
+
+.work-item-small {
+    grid-column: span 12;
+}
+
+@media (min-width: 768px) {
+    .work-item-large {
+        grid-column: span 7;
+    }
+    .work-item-small {
+        grid-column: span 5;
+    }
+}
+
+.work-image {
+    aspect-ratio: 16 / 10;
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+    position: relative;
+}
+
+.work-item-small .work-image {
+    aspect-ratio: 4 / 5;
+}
+
+.work-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.work-item:hover .work-image img {
+    transform: scale(1.05);
+}
+
+.work-info {
+    margin-top: 2rem;
+}
+
+.work-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.875rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.work-category {
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.work-grid-reverse {
+    flex-direction: row-reverse;
+}
+
+@media (min-width: 768px) {
+    .work-grid-reverse {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+    }
+    
+    .work-grid-reverse .work-item-small {
+        grid-column: span 5;
+        order: 2;
+    }
+    
+    .work-grid-reverse .work-item-large {
+        grid-column: span 7;
+        order: 1;
+    }
+}
+
+/* ============================================
+   PHILOSOPHY TEASER SECTION
+   ============================================ */
+
+.philosophy-teaser {
+    padding: 10rem 2rem;
+    background-color: var(--bg-secondary);
+}
+
+.teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4rem;
+    align-items: center;
+}
+
+.teaser-content {
+    grid-column: span 12;
+}
+
+.teaser-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    letter-spacing: -0.05em;
+}
+
+.teaser-text {
+    font-family: 'roboto', sans-serif;
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    max-width: 42rem;
+}
+
+.link-with-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-primary);
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.link-with-arrow:hover {
+    gap: 1.25rem;
+}
+
+.arrow {
+    display: inline-block;
+}
+
+.teaser-principles {
+    grid-column: span 12;
+}
+
+@media (min-width: 1024px) {
+    .teaser-content {
+        grid-column: span 6;
+    }
+    .teaser-principles {
+        grid-column: span 6;
+    }
+}
+
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.principle {
+    space-y: 2rem;
+}
+
+.principle-number {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 3.75rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    line-height: 1;
+}
+
+.principle-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.principle-text {
+    font-family: 'roboto', sans-serif;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.principle:nth-child(3),
+.principle:nth-child(4) {
+    margin-top: 4rem;
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+
+.cta-section {
+    padding: 10rem 2rem;
+    background-color: var(--bg-primary);
+}
+
+.cta-content {
+    text-align: center;
+}
+
+.cta-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    letter-spacing: -0.05em;
+}
+
+.cta-text {
+    font-family: 'roboto', sans-serif;
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 32rem;
+    margin: 0 auto 4rem;
+}
+
+/* ============================================
+   PAGE HERO SECTION
+   ============================================ */
+
+.page-hero {
+    padding-top: 10rem;
+    padding-bottom: 8rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.page-hero-content {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-family: 'roboto', sans-serif;
+    font-size: 0.875rem;
+    margin-bottom: 2rem;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    color: var(--text-primary);
+}
+
+.page-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    letter-spacing: -0.05em;
+    line-height: 1;
+}
+
+.page-subtitle {
+    font-family: 'roboto', sans-serif;
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 48rem;
+    line-height: 1.75;
+}
+
+/* ============================================
+   FULL WIDTH IMAGE SECTION
+   ============================================ */
+
+.full-width-image {
+    padding: 2rem;
+    margin-bottom: 8rem;
+}
+
+.image-wrapper {
+    aspect-ratio: 21 / 9;
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ============================================
+   SERVICES SECTION
+   ============================================ */
+
+.services-section {
+    padding: 8rem 2rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+}
+
+.service-card {
+    grid-column: span 12;
+    border: 1px solid rgba(224, 224, 224, 0.2);
+    padding: 3rem;
+    height: 100%;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    border-color: rgba(224, 224, 224, 0.4);
+}
+
+@media (min-width: 768px) {
+    .service-card {
+        grid-column: span 4;
+    }
+}
+
+.service-number {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 3.125rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.service-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.875rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.service-description {
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+}
+
+.service-list {
+    list-style: none;
+    space-y: 0.75rem;
+}
+
+.service-list li {
+    font-family: 'roboto', sans-serif;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+/* ============================================
+   PROCESS SECTION
+   ============================================ */
+
+.process-section {
+    padding: 8rem 2rem;
+    background-color: var(--bg-secondary);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4rem;
+}
+
+.process-column {
+    grid-column: span 12;
+    space-y: 4rem;
+}
+
+@media (min-width: 1024px) {
+    .process-column {
+        grid-column: span 6;
+    }
+}
+
+.process-step {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.process-line {
+    width: 1px;
+    height: 6rem;
+    background-color: rgba(224, 224, 224, 0.3);
+    flex-shrink: 0;
+}
+
+.process-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.875rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.process-text {
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
+/* ============================================
+   GALLERY SECTION
+   ============================================ */
+
+.gallery-section {
+    padding: 8rem 2rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+}
+
+.gallery-item {
+    grid-column: span 12;
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.gallery-item-square {
+    aspect-ratio: 1;
+}
+
+.gallery-item-tall {
+    aspect-ratio: 3 / 4;
+}
+
+.gallery-item-wide {
+    aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 768px) {
+    .gallery-item-square {
+        grid-column: span 6;
+    }
+    .gallery-item-tall {
+        grid-column: span 4;
+    }
+    .gallery-item-wide {
+        grid-column: span 8;
+    }
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* ============================================
+   PRINCIPLES SECTION
+   ============================================ */
+
+.principles-section {
+    padding: 8rem 2rem;
+}
+
+.principles-list {
+    space-y: 8rem;
+}
+
+.principle-item {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 8rem;
+}
+
+.principle-image {
+    grid-column: span 12;
+    aspect-ratio: 4 / 5;
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.principle-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.principle-content {
+    grid-column: span 12;
+}
+
+@media (min-width: 1024px) {
+    .principle-image {
+        grid-column: span 5;
+    }
+    .principle-content {
+        grid-column: span 7;
+    }
+    .principle-item-reverse .principle-image {
+        order: 2;
+    }
+    .principle-item-reverse .principle-content {
+        order: 1;
+    }
+}
+
+.principle-number-large {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 8rem;
+    color: rgba(255, 255, 255, 0.2);
+    margin-bottom: 1.5rem;
+    line-height: 1;
+}
+
+.principle-heading {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.125rem);
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    letter-spacing: -0.05em;
+}
+
+.principle-paragraph {
+    font-family: 'roboto', sans-serif;
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   MANIFESTO SECTION
+   ============================================ */
+
+.manifesto-section {
+    padding: 8rem 2rem;
+    background-color: var(--bg-secondary);
+}
+
+.manifesto-content {
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.manifesto-highlight {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    line-height: 1.75;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.manifesto-text {
+    font-family: 'roboto', sans-serif;
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+}
+
+.manifesto-closing {
+    margin-top: 4rem;
+}
+
+/* ============================================
+   INFLUENCES SECTION
+   ============================================ */
+
+.influences-section {
+    padding: 8rem 2rem;
+}
+
+.influences-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+}
+
+.influence-card {
+    grid-column: span 12;
+    border-left: 2px solid rgba(224, 224, 224, 0.3);
+    padding-left: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .influence-card {
+        grid-column: span 6;
+    }
+}
+
+@media (min-width: 1024px) {
+    .influence-card {
+        grid-column: span 3;
+    }
+}
+
+.influence-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.influence-text {
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
+/* ============================================
+   QUOTE SECTION
+   ============================================ */
+
+.quote-section {
+    padding: 8rem 2rem;
+}
+
+.quote-content {
+    text-align: center;
+}
+
+.quote-text {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: clamp(1.75rem, 5vw, 3.125rem);
+    color: var(--text-primary);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+}
+
+.quote-author {
+    font-family: 'roboto', sans-serif;
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.footer-col {
+    grid-column: span 12;
+}
+
+@media (min-width: 768px) {
+    .footer-col:first-child {
+        grid-column: span 6;
+    }
+    .footer-col:not(:first-child) {
+        grid-column: span 3;
+    }
+}
+
+.footer-title {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.875rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.footer-subtitle {
+    font-family: 'roboto-bold', sans-serif;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.footer-text {
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 20rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+    space-y: 0.75rem;
+}
+
+.footer-link {
+    font-family: 'roboto', sans-serif;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.footer-link:hover {
+    color: var(--text-primary);
+}
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.footer-copyright {
+    font-family: 'roboto', sans-serif;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .header-nav {
+        gap: 1rem;
+    }
+
+    .nav-link {
+        font-size: 0.875rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 15rem;
+    }
+
+    .teaser-grid {
+        gap: 2rem;
+    }
+
+    .principles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .principle:nth-child(3),
+    .principle:nth-child(4) {
+        margin-top: 0;
+    }
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+
+.fade-in-on-scroll {
+    opacity: 0;
+}
+
+.fade-in-on-scroll.in-view {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Stagger animation delays */
+.fade-in-on-scroll:nth-child(1) { animation-delay: 0s; }
+.fade-in-on-scroll:nth-child(2) { animation-delay: 0.1s; }
+.fade-in-on-scroll:nth-child(3) { animation-delay: 0.2s; }
+.fade-in-on-scroll:nth-child(4) { animation-delay: 0.3s; }
+.fade-in-on-scroll:nth-child(5) { animation-delay: 0.4s; }
